@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/Threat-max/assignment1/library"
+	"github.com/Threat-max/assignment1/shapes"
 )
 
 func main() {
@@ -14,6 +15,7 @@ func main() {
 	for {
 		fmt.Println("=== Main menu ===")
 		fmt.Println("1. Library")
+		fmt.Println("2. Shapes")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose: ")
 
@@ -23,6 +25,8 @@ func main() {
 		switch choice {
 		case "1":
 			library.RunMenu()
+		case "2":
+			shapes.RunDemo()
 		case "0":
 			fmt.Println("Bye!")
 			return
