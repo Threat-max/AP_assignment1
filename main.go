@@ -1,7 +1,33 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/Threat-max/assignment1/library"
+)
 
 func main() {
-	fmt.Println("Hello World")
+	reader := bufio.NewReader(os.Stdin)
+	for {
+		fmt.Println("=== Main menu ===")
+		fmt.Println("1. Library")
+		fmt.Println("0. Exit")
+		fmt.Print("Choose: ")
+
+		choice, _ := reader.ReadString('\n')
+		choice = strings.TrimSpace(choice)
+
+		switch choice {
+		case "1":
+			library.RunMenu()
+		case "0":
+			fmt.Println("Bye!")
+			return
+		default:
+			fmt.Println("Unknown option")
+		}
+	}
 }
