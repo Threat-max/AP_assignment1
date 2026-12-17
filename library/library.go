@@ -50,3 +50,11 @@ func (l *Library) ReturnBook(id string) error {
 	l.books[id] = b
 	return nil
 }
+
+func (l *Library) ListBooks() []Book {
+	var books []Book
+	for _, b := range l.books {
+		books = append(books, b)
+	}
+	return books
+}
